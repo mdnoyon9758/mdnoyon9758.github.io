@@ -16,47 +16,60 @@
 <body>
 <p><a href="/">← ScanMate AI</a></p>
 <h1>ScanMate AI – Privacy Policy</h1>
-<p class="muted">Last updated: 20 October 2026 (version 1.16.1)</p>
+<p class="muted">Last updated: 2 December 2026 (version 1.19)</p>
 
 <p>ScanMate AI ("the app", Android package <code>com.scanmateai.app</code>, published on Google Play by Tiny Pixel Studio,
 "we") is a document
-scanner with optional AI tools that explain documents.
+scanner with optional AI tools that use your own AI provider and API key.
 This policy explains what data the app handles and where it goes. In short: <strong>your scans stay on your
-phone</strong>. We do not run servers and you need no account. The free version shows ads from Google AdMob
+phone</strong> unless you share them, sync them, or use AI with your own key (section 3). We do not run servers and
+you need no account. The free version shows ads from Google AdMob
 (section 6); a one-time purchase, ScanMate Pro, removes them.</p>
 
 <h2>1. Scans, PDFs and extracted text</h2>
 <p>Photos you scan or pick from your gallery, the PDFs made from them, and text read from them (OCR) are
 stored only in the app's private storage on your device. Text recognition runs on your device, using Google
 ML Kit and, for languages you add (for example Bangla, Arabic or Hindi), the open-source Tesseract OCR engine.
-Nothing is uploaded unless you choose to share a file or use an AI tool (below). Deleting a document or
-uninstalling the app removes these files.</p>
+Nothing is uploaded unless you choose to share or sync a file, use an AI tool, or allow automatic AI help
+(section 3). Deleting a document or uninstalling the app removes these files.</p>
 <p>When you add a text recognition language, its language file (about 3–15 MB) is downloaded once from GitHub
 (raw.githubusercontent.com, the official tesseract-ocr project). GitHub receives the download request as with any
 download from their site. No document content is sent.</p>
 
 <h2>2. Camera and photos</h2>
-<p>The ScanMate camera uses your phone's camera only while the scan screen is open, to find the document edges
-and take the pages. The edges are found by a small AI model and image processing that run entirely on your device;
-camera images and photos are not sent anywhere. If you turn on
-"Use Google's scanner", Google Play services' document scanner is used instead (it also runs on your device). The
-"Phone camera" option uses your phone's camera app. Photos are chosen with the Android photo picker and PDFs with
-the Android file picker, so the app only sees the files you select. "Save to phone" writes only to the location you
+<p>To scan, ScanMate opens your phone's own camera app (Android asks once for camera access). You take each page
+there, and only the photo you take comes back to ScanMate, which keeps it in its private storage. ScanMate then finds
+the document edges on that saved photo, on your device, with a small AI model and image processing; photos are not
+sent anywhere for this (only AI crop and automatic AI help, if you use them, send a photo to your own AI provider, see
+section 3). If Android closes ScanMate while the camera app is open, the pages you already took are kept in the app's
+private storage and come back the next time you open it; the photos of a scan you leave are deleted.</p>
+<p>The QR code scanner still uses the camera inside the app, only while its scan screen is open, and reads the codes
+on your device. If you turn on "Use Google's scanner", Google Play services' document scanner is used instead of the
+phone's camera app (it also runs on your device). Photos are chosen with the Android photo picker and PDFs with the
+Android file picker, so the app only sees the files you select. "Save to phone" writes only to the location you
 pick.</p>
 
 <h2>3. AI tools</h2>
+<p>The app has no built-in AI service. AI works only after you add your own API key from an AI provider <em>you</em>
+choose (for example Google Gemini, OpenAI, OpenRouter or Groq) in Settings &rsaquo; Advanced &rsaquo; AI setup.
+Everything below goes directly from your phone to that provider, using your own key. We never receive this content;
+that provider's own terms and privacy policy apply to how it handles it.</p>
 <ul>
-  <li><strong>Off (default):</strong> no AI is used and no document content leaves your phone.</li>
-  <li><strong>On (your own API key):</strong> only when you use an AI tool (Explain, Summarize, Translate, Ask, Exact text,
-  To Excel, To Word, Homework help, AI crop, Suggest a name), the text and/or page images of that document are sent directly from your phone to the AI
-  provider <em>you</em> chose (for example Google Gemini, OpenAI, OpenRouter or Groq), using <em>your own</em> API key.
-  We never receive this content. That provider's own privacy policy applies to how it handles it.</li>
-  <li><strong>Automatic help with your AI (Settings &rsaquo; "Use my AI for names, folders and reading"):</strong> while
-  AI is set up and this switch is on, the app also sends, without a separate tap, (a) the first page of each new scan,
-  to name it and choose a folder; (b) the pages of a document whose text is in Bangla, Arabic or another script the
-  offline reader cannot read well, to read its text; (c) the photo of a business card you scan, to read the contact
-  details. These go to the same provider with your own key, as above. Turn the switch off to keep this to the AI
-  tools you open yourself.</li>
+  <li><strong>No key (default):</strong> no AI is used and no document content goes to any AI.</li>
+  <li><strong>AI tools you open yourself:</strong> when you use an AI tool (Explain, Summarize, Translate, Ask, Exact
+  text, To Excel, To Word, Homework help, AI crop, Suggest a name), the text and/or page images of that document are
+  sent to your provider.</li>
+  <li><strong>AI looks and AI remove</strong> (page editor): when you use them, the image of that page is sent to your
+  provider's image model, with a short instruction, and the edited picture comes back to your phone.</li>
+  <li><strong>Automatic AI help (Settings &rsaquo; Advanced &rsaquo; AI setup &rsaquo; "Use my AI for names, folders,
+  reading and hard crops"): off unless you allow it.</strong> The app asks first and says what will be sent. If you
+  allow it, the app sends, without a separate tap: (a) the first page image and its recognized text of each new scan,
+  to name it and choose a folder; (b) the page images of a document whose text is in Bangla, Arabic, handwriting or
+  another script the offline reader cannot read well (up to 12 pages), to read its text; (c) the photo of a business
+  card you scan, to read the contact details; (d) photos whose page edges the phone cannot find, to crop them (AI
+  crop). You can turn it off at any time; then only the tools you open yourself send anything. If you used an earlier
+  version where this was on by default, the app asks you again before anything is sent; without an API key it is
+  simply off.</li>
 </ul>
 
 <h2>4. API keys, signature, PIN and backups</h2>
@@ -67,7 +80,9 @@ pick); the list of recent codes is kept only on your device. "Add to Contacts" h
 app, where you save them; the app cannot read your contacts. "Hide private numbers" finds numbers with on-device text
 recognition. "Back up all documents" creates a file that you choose where to save; we never receive any of these.</p>
 <p>When you share photos or PDFs to ScanMate AI from another app, the app receives only the files you shared and keeps
-them on your device. Read aloud uses your phone's text-to-speech engine. Printing uses Android's print service and the
+them on your device. PDFs you open with ScanMate AI's PDF reader from other apps (for example WhatsApp, Gmail or Files)
+are read and shown on your device and stay on it: they are not uploaded, and the reader's Recent list keeps a private
+copy only inside the app, which you can clear. Read aloud uses your phone's text-to-speech engine. Printing uses Android's print service and the
 printer you choose.</p>
 
 <h2>4b. Sync to Google Drive or a folder (optional, off by default)</h2>
@@ -76,6 +91,17 @@ you pick on your phone, memory card or in a cloud app, or, where the option is o
 then asks Google for the <i>drive.file</i> permission, which only lets it see and change the files and folders it creates
 itself). Copies go only there,
 directly from your phone; we never receive them. You can stop syncing at any time in Settings.</p>
+
+<h2>4c. Backup to your Google Drive or a phone folder (optional, off by default)</h2>
+<p>If you turn on <b>Backup</b> (Settings › Backup), the app makes one backup file of your documents (pages, original
+photos if you choose, recognised text, folders, and your scan and PDF settings) and saves it only where you choose: a
+folder in your own Google Drive called "ScanMate Backup" (with the same <i>drive.file</i> permission, which only lets the
+app see and change the files and folders it creates itself), or a folder you pick on your phone or memory card. With
+automatic backup on, this also happens in the background about once a day, week or month (by default only on Wi-Fi), and
+the older backup is then removed. The file goes directly from your phone to that place; we never receive it, and we
+cannot open your Drive. A backup never contains your AI API key, your App lock PIN, purchases, or ad and consent choices.
+Restoring reads the backup from the same place, on your phone. You can turn backups off at any time, and delete backup
+files in Google Drive or your folder yourself.</p>
 <p>The app keeps a small log of unexpected errors on your device (no documents, no text from them). It is shared only
 if you choose "Report a problem" and pick where to send it.</p>
 
@@ -85,8 +111,10 @@ sent unless you send that email. We use reports only to improve the app.</p>
 
 <h2>6. Ads (Google AdMob) and the ScanMate Pro purchase</h2>
 <p>We do not collect any data ourselves: no analytics, no crash reporting, and no servers that receive your data.
-The free version shows ads (a small banner on the Home and Tools screens and, now and then, a full-screen ad after an
-export) using the Google Mobile Ads SDK (AdMob). Some tools (for example password protection or compress to a size) can
+The free version shows ads using the Google Mobile Ads SDK (AdMob): a small banner on the Home and Tools screens and
+under the PDF reader's pages, one ad on the "Export complete" page that opens after you share, save or print a file,
+now and then a full-screen ad after an export, and, at most twice a day, a full-screen ad when you come back to the
+app after a while away. Some tools (for example password protection or compress to a size) can
 be tried a few times; after that you may choose to watch a short video ad, which opens them for 24 hours. The time the
 pass ends and how many free tries you used are kept only on your device. To show and measure ads, Google may collect and process your device's
 advertising ID, IP address, approximate location derived from it, app and device information, and how you interact
@@ -96,6 +124,14 @@ its services</a>.</p>
 <p>If you are in the European Economic Area, the United Kingdom or Switzerland, the app asks for your consent with
 Google's consent form before ads are personalized; you can change your choice any time in Settings › Ad privacy choices.
 You can also reset or delete your advertising ID in your phone's settings (Settings › Privacy › Ads).</p>
+<p><strong>US state privacy rights.</strong> If you live in a US state with a consumer privacy law (for example
+California, Virginia, Colorado, Connecticut, Texas or Oregon), you have the right to opt out of the "sale" or "sharing"
+of your personal information for targeted (cross-context behavioral) advertising. We do not sell your data, but
+Google's use of ad data for personalized ads can count as a "sale" or "sharing" under these laws. You can opt out at
+any time in the app: Settings › Ad privacy choices (shown where these laws apply), or for every app by deleting your
+advertising ID in your phone's settings (Settings › Privacy › Ads). You can also ask us about
+these rights at the address in section 10; we keep no personal data about you, so there is nothing on our side to
+access, correct or delete.</p>
 <p>ScanMate Pro is a one-time purchase made through Google Play that opens every Pro tool and removes all ads. Google
 handles the payment; we only receive a confirmation that the purchase exists, which the app keeps on your device. After
 the purchase no ads are loaded.</p>
