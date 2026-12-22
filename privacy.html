@@ -16,14 +16,15 @@
 <body>
 <p><a href="/">← ScanMate AI</a></p>
 <h1>ScanMate AI – Privacy Policy</h1>
-<p class="muted">Last updated: 2 December 2026 (version 1.19)</p>
+<p class="muted">Last updated: 22 December 2026 (version 1.20: free built-in AI)</p>
 
 <p>ScanMate AI ("the app", Android package <code>com.scanmateai.app</code>, published on Google Play by Tiny Pixel Studio,
-"we") is a document
-scanner with optional AI tools that use your own AI provider and API key.
+"we") is a document scanner with optional AI tools.
 This policy explains what data the app handles and where it goes. In short: <strong>your scans stay on your
-phone</strong> unless you share them, sync them, or use AI with your own key (section 3). We do not run servers and
-you need no account. The free version shows ads from Google AdMob
+phone</strong> unless you share them, sync them, back them up, or use AI on them. When you use the free built-in AI, that
+document goes through ScanMate's own server to Cloudflare's AI, only to answer you, and ScanMate's server keeps no copy.
+When you use AI with your own key, it goes straight from your phone to the AI provider you chose (section 3). You need no
+account. The free version shows ads from Google AdMob
 (section 6); a one-time purchase, ScanMate Pro, removes them.</p>
 
 <h2>1. Scans, PDFs and extracted text</h2>
@@ -40,7 +41,7 @@ download from their site. No document content is sent.</p>
 <p>To scan, ScanMate opens your phone's own camera app (Android asks once for camera access). You take each page
 there, and only the photo you take comes back to ScanMate, which keeps it in its private storage. ScanMate then finds
 the document edges on that saved photo, on your device, with a small AI model and image processing; photos are not
-sent anywhere for this (only AI crop and automatic AI help, if you use them, send a photo to your own AI provider, see
+sent anywhere for this (only AI crop and automatic AI help, if you use them, send a photo to the AI you use, see
 section 3). If Android closes ScanMate while the camera app is open, the pages you already took are kept in the app's
 private storage and come back the next time you open it; the photos of a scan you leave are deleted.</p>
 <p>The QR code scanner still uses the camera inside the app, only while its scan screen is open, and reads the codes
@@ -50,26 +51,51 @@ Android file picker, so the app only sees the files you select. "Save to phone" 
 pick.</p>
 
 <h2>3. AI tools</h2>
-<p>The app has no built-in AI service. AI works only after you add your own API key from an AI provider <em>you</em>
-choose (for example Google Gemini, OpenAI, OpenRouter or Groq) in Settings &rsaquo; Advanced &rsaquo; AI setup.
-Everything below goes directly from your phone to that provider, using your own key. We never receive this content;
-that provider's own terms and privacy policy apply to how it handles it.</p>
+<p>AI is optional: scanning, filters, text recognition and the PDF tools work without it. You can turn it off in
+Settings &rsaquo; Advanced &rsaquo; AI setup; then nothing is sent to any AI. When AI is on, it works in one of two
+ways:</p>
 <ul>
-  <li><strong>No key (default):</strong> no AI is used and no document content goes to any AI.</li>
+  <li><strong>ScanMate AI (built in, free, no key needed).</strong> This is used when you have not added your own key.
+  What you send goes over an encrypted connection (HTTPS) to ScanMate's own server. The server checks that the request
+  comes from a genuine copy of ScanMate (see "App check and app settings" in section 4c) and passes it on to Cloudflare
+  Workers AI, where the AI model (Gemma 4, an open model made by Google) runs on Cloudflare's servers. The answer comes
+  back the same way. ScanMate's server does not save your pages, their text, your questions or the answers, and does not
+  write them to a log. Cloudflare runs both the server and the AI for us. It says that Workers AI does not keep what is
+  sent to it, or the answers, once the answer is delivered, except where it must for legal, safety or security reasons, and does not use them
+  to train AI models (<a href="https://developers.cloudflare.com/workers-ai/platform/data-usage/">Cloudflare Workers AI:
+  data usage</a>). Like any internet service, Cloudflare sees your phone's IP address and may keep technical records of a
+  request, such as its time and size, but not its content.</li>
+  <li><strong>Your own key.</strong> If you add an API key from an AI provider <em>you</em> choose (for example Google
+  Gemini, OpenAI, OpenRouter or Groq), your key is used instead of ScanMate AI. Everything below then goes directly from
+  your phone to that provider. ScanMate's server is not used and we never receive this content; that provider's own terms
+  and privacy policy apply to how it handles it.</li>
+</ul>
+<p>What is sent, and when:</p>
+<ul>
   <li><strong>AI tools you open yourself:</strong> when you use an AI tool (Explain, Summarize, Translate, Ask, Exact
   text, To Excel, To Word, Homework help, AI crop, Suggest a name), the text and/or page images of that document are
-  sent to your provider.</li>
-  <li><strong>AI looks and AI remove</strong> (page editor): when you use them, the image of that page is sent to your
-  provider's image model, with a short instruction, and the edited picture comes back to your phone.</li>
-  <li><strong>Automatic AI help (Settings &rsaquo; Advanced &rsaquo; AI setup &rsaquo; "Use my AI for names, folders,
-  reading and hard crops"): off unless you allow it.</strong> The app asks first and says what will be sent. If you
-  allow it, the app sends, without a separate tap: (a) the first page image and its recognized text of each new scan,
-  to name it and choose a folder; (b) the page images of a document whose text is in Bangla, Arabic, handwriting or
-  another script the offline reader cannot read well (up to 12 pages), to read its text; (c) the photo of a business
-  card you scan, to read the contact details; (d) photos whose page edges the phone cannot find, to crop them (AI
-  crop). You can turn it off at any time; then only the tools you open yourself send anything. If you used an earlier
-  version where this was on by default, the app asks you again before anything is sent; without an API key it is
-  simply off.</li>
+  sent, and for Ask also your question and the earlier ones in that chat. Your other documents are not sent.</li>
+  <li><strong>AI looks and AI remove</strong> (page editor) work only with your own key: when you use them, the image of
+  that page is sent to your provider's image model, with a short instruction, and the edited picture comes back to your
+  phone.</li>
+  <li><strong>Automatic AI help (Settings &rsaquo; Advanced &rsaquo; AI setup &rsaquo; "Use ScanMate AI for names,
+  folders, reading and hard crops", or "Use my AI for&hellip;" with your own key): off unless you allow it.</strong> The
+  app asks first and says what will be sent and to whom. If you allow it, the app sends, without a separate tap: (a) the
+  first page image of each new scan and the start of its recognized text (up to 600 words), to name it and choose a
+  folder; (b) the images of pages in Bangla, Arabic, handwriting or other text the phone reads badly (in documents of up
+  to 12 pages), to read their text; (c) the photo of a business card you scan, to read the contact details; (d) photos
+  whose page edges the phone cannot find, to crop them (AI crop). With ScanMate AI, pages your phone reads clearly are
+  not sent for (b), in any language, and a business card your phone reads clearly is not sent for (c) if at least a
+  quarter of its letters are Bangla: they are read on your phone. Your phone can read Bangla and most other languages
+  that do not use Latin letters only after you add them in Settings &rsaquo; Text recognition languages; until then their
+  pages count as pages it reads badly. You can turn automatic help off at any time; then only
+  the tools you open yourself send anything.</li>
+  <li><strong>Your permission is for one AI only.</strong> If you allowed automatic help for your own provider, it never
+  sends pages to ScanMate AI, and the other way round. If you switch between ScanMate AI and your own key, or to another
+  provider, automatic help stops and the app asks you again. If you used an earlier version where automatic help was on
+  by default, the app also asks you before anything is sent.</li>
+  <li><strong>Daily limit:</strong> ScanMate AI answers a limited number of requests a day for each phone (40 at the
+  moment). The app counts them on your phone; only the number is kept.</li>
 </ul>
 
 <h2>4. API keys, signature, PIN and backups</h2>
@@ -104,13 +130,34 @@ Restoring reads the backup from the same place, on your phone. You can turn back
 files in Google Drive or your folder yourself.</p>
 <p>The app keeps a small log of unexpected errors on your device (no documents, no text from them). It is shared only
 if you choose "Report a problem" and pick where to send it.</p>
+<p><strong>Crash reports.</strong> When the app crashes or hits an error it did not expect, it sends a crash report to
+Google's Firebase Crashlytics, which we use to find and fix the bug. A report holds the technical error and the place
+in ScanMate's code where it happened, the phone model, Android version, app version, free memory and storage, and a
+random ID for this installation (not your name, account or advertising ID). We remove file names, quoted text, web and
+email addresses and long numbers from the error message first. A report never contains your documents, page pictures,
+the text in them, your AI key or your PIN. Google processes the reports for us and keeps them for 90 days. You can
+turn crash reports off at any time in Settings › Privacy &amp; security › Send crash reports; reports not yet sent are
+then deleted. While crash reports are on, Crashlytics also asks Google for its own settings when the app starts and sends
+the phone model, Android version, app version and that random ID.</p>
+<p><strong>App check and app settings (Google Firebase).</strong> The app uses two more Firebase services, which Google
+runs for us. <em>Firebase App Check</em> proves to ScanMate's AI server that a request comes from a genuine copy of
+ScanMate: Google Play's Play Integrity service checks the app and the phone and gives the app a short-lived pass (a
+token), which is sent with each request to ScanMate AI. The pass does not say who you are. <em>Firebase Remote
+Config</em> gives the app the address of ScanMate's AI server and the daily limit without an app update: when the app
+starts, it can ask Google for these settings and sends the phone's country and language setting, time zone, Android
+version and the app's ID and version. It also uses a <em>Firebase installation ID</em>: a random ID made for this
+installation of the app, not your name, your account, your advertising ID or your phone's serial number. None of this
+contains your documents or anything from them. How Google handles this data:
+<a href="https://firebase.google.com/support/privacy">Privacy and security in Firebase</a>.</p>
 
 <h2>5. Reporting an AI answer</h2>
 <p>If you tap "Report this answer", the app opens your email app with the answer and the reason pre-filled. Nothing is
 sent unless you send that email. We use reports only to improve the app.</p>
 
 <h2>6. Ads (Google AdMob) and the ScanMate Pro purchase</h2>
-<p>We do not collect any data ourselves: no analytics, no crash reporting, and no servers that receive your data.
+<p>Apart from the crash reports (which you can turn off) and the Firebase data described in section 4c, and what you send
+to ScanMate AI (section 3), we do not collect any data ourselves: no account and no analytics of how you use the app.
+ScanMate's only server passes AI requests on; it keeps no copy of your documents.
 The free version shows ads using the Google Mobile Ads SDK (AdMob): a small banner on the Home and Tools screens and
 under the PDF reader's pages, one ad on the "Export complete" page that opens after you share, save or print a file,
 now and then a full-screen ad after an export, and, at most twice a day, a full-screen ad when you come back to the
@@ -130,16 +177,19 @@ of your personal information for targeted (cross-context behavioral) advertising
 Google's use of ad data for personalized ads can count as a "sale" or "sharing" under these laws. You can opt out at
 any time in the app: Settings › Ad privacy choices (shown where these laws apply), or for every app by deleting your
 advertising ID in your phone's settings (Settings › Privacy › Ads). You can also ask us about
-these rights at the address in section 10; we keep no personal data about you, so there is nothing on our side to
-access, correct or delete.</p>
+these rights at the address in section 10. Apart from crash reports, which carry only a random installation ID and do
+not say who you are, we keep no data about you, so there is nothing on our side to look up, correct or delete.</p>
 <p>ScanMate Pro is a one-time purchase made through Google Play that opens every Pro tool and removes all ads. Google
 handles the payment; we only receive a confirmation that the purchase exists, which the app keeps on your device. After
 the purchase no ads are loaded.</p>
 
 <h2>7. Deleting your data</h2>
 <p>Everything the app keeps is on your phone: delete a document in the app, or clear the app's storage or uninstall it to
-remove all of it. We hold no copy and no account, so there is nothing on our side to delete. Advertising data is
-handled by Google; you can reset or delete your advertising ID in your phone's settings.</p>
+remove all of it. We hold no copy and no account. ScanMate's server does not save what you send to ScanMate AI (section 3),
+so there is nothing there to delete. If you use AI with your own key, ask that provider about anything it keeps. Crash
+reports are deleted after 90 days (section 4c). The Firebase installation ID is removed from your phone when you clear the
+app's storage or uninstall it, and a new installation gets a new one; Google deletes the old one after about 270 days
+without use. Advertising data is handled by Google; you can reset or delete your advertising ID in your phone's settings.</p>
 
 <h2>8. Children</h2>
 <p>The app is not directed at children under 13 and does not knowingly show ads to them.</p>
