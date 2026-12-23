@@ -16,7 +16,7 @@
 <body>
 <p><a href="/">← ScanMate AI</a></p>
 <h1>ScanMate AI – Privacy Policy</h1>
-<p class="muted">Last updated: 22 December 2026 (version 1.20: free built-in AI)</p>
+<p class="muted">Last updated: 23 December 2026 (version 1.20.1: backup sends only what changed, and shows which Google account it uses)</p>
 
 <p>ScanMate AI ("the app", Android package <code>com.scanmateai.app</code>, published on Google Play by Tiny Pixel Studio,
 "we") is a document scanner with optional AI tools.
@@ -124,7 +124,9 @@ photos if you choose, recognised text, folders, and your scan and PDF settings) 
 folder in your own Google Drive called "ScanMate Backup" (with the same <i>drive.file</i> permission, which only lets the
 app see and change the files and folders it creates itself), or a folder you pick on your phone or memory card. With
 automatic backup on, this also happens in the background about once a day, week or month (by default only on Wi-Fi), and
-the older backup is then removed. The file goes directly from your phone to that place; we never receive it, and we
+older backup files are removed once a new complete backup is there. After the first backup only the documents that
+changed are sent. To show you which Google account is used, the app keeps that account's email address on your phone; it is
+not sent to us. The file goes directly from your phone to that place; we never receive it, and we
 cannot open your Drive. A backup never contains your AI API key, your App lock PIN, purchases, or ad and consent choices.
 Restoring reads the backup from the same place, on your phone. You can turn backups off at any time, and delete backup
 files in Google Drive or your folder yourself.</p>
